@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KI Themen Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 KI Themen Explorer</h1>
+            <p class="subtitle">Entdecke spannende Themen rund um Künstliche Intelligenz</p>
+        </header>
+
+        <div class="wheel-section">
+            <button class="wheel-btn" id="spinBtn">🎯 Zufälliges Thema wählen</button>
+        </div>
+
+        <!-- Wheel Modal -->
+        <div id="wheelModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Drehe das Rad!</h2>
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <button id="spinWheelBtn" class="spin-action-btn">DREHEN!</button>
+                <div id="selectedTopic" class="selected-topic"></div>
+            </div>
+        </div>
+
+        <!-- Topics Grid -->
+        <div class="topics-grid">
+            <div class="topic-card" data-topic="1">
+                <div class="topic-number">01</div>
+                <h3>Vibe Coding</h3>
+                <p class="topic-subtitle">Einführung + Test</p>
+                <div class="topic-description">
+                    <h4>Vibe Coding (Einführung + Test)</h4>
+                    <p>Softwareentwicklung mit natürlicher Sprache: Anforderungen formulieren, KI erzeugt/ändert Code, anschließend Review und Tests. Ziel: Verständnis für Geschwindigkeit, Fehlerbilder und notwendigen Kontrollaufwand.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="2">
+                <div class="topic-number">02</div>
+                <h3>Agents – Grundlagen</h3>
+                <p class="topic-subtitle">Chatbot vs. Agent</p>
+                <div class="topic-description">
+                    <h4>Agents – Grundlagen</h4>
+                    <p>Abgrenzung Chatbot vs. Agent: Agenten planen Schritte und nutzen Tools/APIs (z. B. Suche, Dateien, Tickets). Fokus: Einsatzmuster, Risiken (Berechtigungen), Governance.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="3">
+                <div class="topic-number">03</div>
+                <h3>Agent bauen</h3>
+                <p class="topic-subtitle">Hands-on Workshop</p>
+                <div class="topic-description">
+                    <h4>Agent bauen (Hands-on)</h4>
+                    <p>Gemeinsamer Bau eines kleinen, klar abgegrenzten Agenten (Input/Output, erlaubte Aktionen, Freigabepunkte, Protokollierung). Ergebnis: ein demonstrierbarer Workflow-Prototyp.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="4">
+                <div class="topic-number">04</div>
+                <h3>Multi-Agent-Systeme</h3>
+                <p class="topic-subtitle">Koordination & Rollen</p>
+                <div class="topic-description">
+                    <h4>Multi-Agent-Systeme</h4>
+                    <p>Mehrere Agenten mit Rollen (z. B. Recherche, Entwurf, Prüfung) und definierten Übergaben. Fokus: Wann Koordination die Qualität erhöht und wann Komplexität/Fehlerrisiko steigt.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="5">
+                <div class="topic-number">05</div>
+                <h3>RAG-Überblick</h3>
+                <p class="topic-subtitle">Retrieval-Augmented Generation</p>
+                <div class="topic-description">
+                    <h4>RAG-Überblick (Retrieval-Augmented Generation)</h4>
+                    <p>Architektur, um LLM-Ausgaben mit internen/kuratierten Quellen zu „erden" (Archiv, Doku, CMS) inkl. Zitaten/Belegstellen. Fokus: Verlässlichkeit, Aktualität, Nachvollziehbarkeit.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="6">
+                <div class="topic-number">06</div>
+                <h3>LLM-Leaderboards</h3>
+                <p class="topic-subtitle">Modellauswahl</p>
+                <div class="topic-description">
+                    <h4>LLM-Leaderboards & Modellauswahl</h4>
+                    <p>Wie Modelle verglichen werden (Qualität, Kosten, Latenz, Sicherheit, Datenverarbeitung) und warum Rankings nur Teil der Entscheidung sind. Ergebnis: Kriterienkatalog für die Tool-/Modellstrategie.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="7">
+                <div class="topic-number">07</div>
+                <h3>NotebookLM</h3>
+                <p class="topic-subtitle">Dokumentbasierte Assistenz</p>
+                <div class="topic-description">
+                    <h4>NotebookLM</h4>
+                    <p>Dokumentbasierte Assistenz: Upload von Quellen, Fragen/Briefings aus diesen Quellen, Nachvollziehbarkeit über Referenzen. Fokus: Briefing-Erstellung und Wissensarbeit.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="8">
+                <div class="topic-number">08</div>
+                <h3>STT/TTS</h3>
+                <p class="topic-subtitle">Speech-to-Text / Text-to-Speech</p>
+                <div class="topic-description">
+                    <h4>STT/TTS (Speech-to-Text / Text-to-Speech)</h4>
+                    <p>Transkription, Kapitelung, Übersetzung, Voice-Ausgabe. Fokus: Genauigkeit, Latenz, Kosten, Datenschutz sowie Einsatz in Produktion und Redaktion.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="9">
+                <div class="topic-number">09</div>
+                <h3>Bild-/Video-Generierung</h3>
+                <p class="topic-subtitle">+ Leitplanken</p>
+                <div class="topic-description">
+                    <h4>Bild-/Video-Generierung + Leitplanken</h4>
+                    <p>Generierung von Grafiken/Visuals/Clips und typische Grenzen (Rechte, Kennzeichnung, Manipulationsrisiken, Qualitätssicherung). Ergebnis: Mindestregeln für Einsatz im News-Umfeld.</p>
+                </div>
+            </div>
+
+            <div class="topic-card" data-topic="10">
+                <div class="topic-number">10</div>
+                <h3>Assistenten-Vergleich</h3>
+                <p class="topic-subtitle">Copilot / ChatGPT / Claude / Le Chat</p>
+                <div class="topic-description">
+                    <h4>Assistenten-Vergleich</h4>
+                    <p>Funktions- und Governance-Vergleich: Integrationen (M365), Coding, Recherche, Datenschutzoptionen, Admin/Compliance. Ergebnis: Empfehlung „welches Tool für welchen Zweck".</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Klicke auf eine Karte oder nutze das Glücksrad, um ein Thema zu erkunden</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
